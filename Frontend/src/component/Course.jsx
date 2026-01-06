@@ -1,7 +1,25 @@
-import React from 'react'
-import list from "/public/list.json";
+import React , {useEffect, useState} from "react";
+import { Link } from 'react-router-dom'
+
 import Cards  from"../component/Cards";
+import axios from "axios";
 export default function Course() {
+  const [book,setBook]=useState([])
+  useEffect (() =>
+ {
+  const getBook = async()=>{
+    try{
+  const res = await axios.get ("http://localhost:4001/Book");
+console.log(res.data);
+setBook(res.data);
+
+    } catch (error){
+      console.log(error);
+    }
+  };
+ getBook();
+},[]); 
+
   return (
     <>
 <div className=" max-w-screen-2*1 container mx-auto md:px-20 px-4">
@@ -11,12 +29,14 @@ We are delighted to have to  you {""}
 <span className="text-pink-500"> Here!</span>
     </h1>
 <p className="mt-12"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque qui alias, harum omnis aspernatur nulla voluptates, quis odit praesentium exercitationem soluta mollitia unde. Veniam ducimus praesentium itaque omnis, fuga sint?</p>
+<Link to="/">
 <button className= " mt-6 bg-pink-500 text-white px-4 py-2 rounded-md hover:bg-pink-700 duration-300">
   Back
 </button>
+</Link>
   </div>
    <div className="mt-12 grid grid-cols md:grid-cols-4">
-{list.map((item)=>(
+{book.map((item)=>(
   <Cards key={item.id} item={item} />
 ))}
  

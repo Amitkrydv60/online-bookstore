@@ -1,7 +1,12 @@
 import React from 'react'
 import { useEffect} from  'react'
 import Login from "../component/Login";
+import {useAuth} from "../context/AuthProvider";
 export default function Navbar() {
+
+  const [authUser,setAuthUser]=useAuth()
+console.log(authUser);
+
 
  return (
    <>

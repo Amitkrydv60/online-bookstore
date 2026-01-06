@@ -3,13 +3,38 @@ import { useForm } from "react-hook-form"
 
 import { Link } from 'react-router-dom'
 import Login from '../component/Login'
+import axios from "axios";
 export default function Signup() {
     const {
       register,
       handleSubmit,
       formState: { errors },
-    } = useForm()
-    const onSubmit = (data) => console.log(data)
+    } = useForm();
+
+    const onSubmit =async (data) => {
+const userInfo={
+  fullname:data.fullname,
+  email:data.email,
+  password:data.password,
+}
+await axios.post("http://localhost:4001/user/signup", userInfo)
+.then((res)=>{
+console.log(res.data)
+if(res.data){
+  alert ("signup Successfully");
+}
+localStorage.setItem("User", JSON.stringify(res.data.users));
+  
+})
+.catch((err)=>{
+  if(err.response){
+    console.log(err);
+    alert ("Error: " + err.response.data.message);
+  }
+});
+};
+
+
   return (
     <>
  <div className="flex h-screen items-center justify-center">
@@ -17,7 +42,7 @@ export default function Signup() {
   <div className="">
     <form  method="dialog" onSubmit={handleSubmit(onSubmit)} >
       {/* if there is a button in form, it will close the modal */}
-      <Link to="/" className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</Link>
+      <Link to="/"  className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</Link>
     <h3 className="font-bold text-lg"> Sign up </h3>
 <div className="mt-4 space-y-2">
     <span> Name</span>
@@ -25,10 +50,10 @@ export default function Signup() {
 <input type="text"
 placeholder="Enter your fullname"
 className="w-80 px-3 py-1 border rounded-md outline-none"
-{...register("Name", { required: true })}
+{...register("fullname", { required: true })}
 
 />
-      {errors.Name && <span>This field is required</span>}
+      {errors.fullname && <span>This field is required</span>}
 
 </div>
 
